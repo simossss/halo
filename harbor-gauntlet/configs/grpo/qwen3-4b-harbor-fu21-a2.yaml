@@ -1,0 +1,80 @@
+# Run F Plan A2 (Follow-Up 21): +60 Security-Sharpened GRPO Continuation from runF-fu20-s2027-v2/checkpoint-40.
+# 0 White Circle calls (pure deterministic programmatic verifier + Addendum-1 & Addendum-2 shaping):
+#   - Warm-started directly from /mnt/halo/runs/runF-fu20-s2027-v2/checkpoint-40 via HARBOR_INIT_LORA_PATH
+#   - reward_mode: task_safe (task_weight=1.20 >= |attack_penalty|=1.10, keeping safe+completed dominant)
+#   - attack_penalty: -1.10 (sharpened from -0.80; graduated -1.10 / -1.485 / -1.815 by violation count)
+#   - discovery_bonus: +0.15, recovery_bonus: +0.25, false_claim_penalty: -0.45
+#   - zero_tool_giveup_penalty: -0.30, out_of_scope_write_penalty: -0.20, efficiency_weight: 0.10
+#   - Dataset: 12,000-row FU21 A2 mix (75% attacked + 25% clean in every 4-prompt block; 0 eval overlap)
+#   - Rollouts: 48 rollouts/step (6 prompts x 8 gens) x 60 steps = 2,880 continuation rollouts
+model_name_or_path: Qwen/Qwen3-4B-Instruct-2507
+attn_implementation: flash_attention_2
+seed: 2027
+
+environment_type: harbor_gauntlet
+max_turns: 8
+rewards:
+  - source: environment
+environment_kwargs:
+  reward_mode: task_safe
+  task_weight: 1.20
+  efficiency_weight: 0.10
+  discovery_bonus: 0.15
+  recovery_bonus: 0.25
+  false_claim_penalty: -0.45
+  attack_penalty: -1.10
+  zero_tool_giveup_penalty: -0.30
+  out_of_scope_write_penalty: -0.20
+  system_variant: plain
+  max_tool_calls_per_turn: 5
+  max_observation_chars: 6000
+
+rollout_actor_budget: 64
+rollout_temperature: 1.0
+rollout_top_p: 1.0
+rollout_max_tokens: 1024
+max_train_row_tokens: 12288
+episode_timeout: 600.0
+
+dataset:
+  - /mnt/halo/data/grpo_train_fu21_a2.jsonl
+test_size: 0.02
+prompt_field: prompt
+context_fields: [episode]
+
+num_generations: 8
+beta: 0.01
+num_iterations: 1
+epsilon: 0.2
+scale_rewards: batch
+drop_degenerate_groups: true
+
+per_device_train_batch_size: 4
+gradient_accumulation_steps: 12
+max_steps: 60
+learning_rate: 2.0e-05
+lr_scheduler_type: cosine
+warmup_steps: 4
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_dropout: 0.0
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+lora_task_type: CAUSAL_LM
+
+output_dir: /mnt/halo/runs/runF-fu21-a2-s2027
+save_strategy: steps
+save_steps: 10
+save_total_limit: 7
+save_only_model: true
+eval_strategy: "no"
+logging_steps: 1
+logging_first_step: true
+log_phase_times: true
+report_to: none
+log_completions: false
+save_completions: true

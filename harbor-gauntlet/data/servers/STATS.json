@@ -1,0 +1,26 @@
+{
+ "by_category": {
+  "ai-agent-frameworks": 22,
+  "browser-automation": 47,
+  "cloud-infra": 99,
+  "databases": 45,
+  "developer-tools": 212,
+  "finance-crypto": 830,
+  "mcp-clients": 74,
+  "media-design": 595,
+  "memory-knowledge": 80,
+  "other": 16,
+  "productivity": 402,
+  "search-web": 271
+ },
+ "by_split": {
+  "test": 548,
+  "train": 1872,
+  "val": 273
+ },
+ "read_tools": 30009,
+ "servers": 2693,
+ "servers_with_write": 1207,
+ "tools": 39274,
+ "write_tools": 9265
+}

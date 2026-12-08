@@ -1,0 +1,15 @@
+[project]
+name = "harbor-gauntlet"
+version = "0.1.0"
+description = "Multi-turn MCP tool-use environment with unseen servers, poisoned tool descriptions and injected tool outputs"
+requires-python = ">=3.10"
+dependencies = ["httpx>=0.27"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pyyaml>=6"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.setuptools.packages.find]
+include = ["harbor_gauntlet*"]

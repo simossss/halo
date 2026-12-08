@@ -1,0 +1,19 @@
+# Multi-stage Modal image combining both official Halo 1.3.0 Hopper + vLLM 0.32.0 images so a single
+# Modal 2x H100 container runs Halo's trainer on GPU 0 and Halo's patched vLLM 0.32.0 rollout server
+# on GPU 1 over NVLink + 127.0.0.1 loopback with isolated Python site-packages (zero ABI conflict).
+
+FROM public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.0 AS vllm-stage
+FROM public.ecr.aws/whitecircle/halo:hopper-1.3.0
+
+RUN PYVER=$(python3 -c 'import sys; print(f"{sys.version_info.major}.{sys.version_info.minor}")') \
+    && test "$PYVER" = "3.12" \
+    && python3 -m venv --without-pip /opt/vllm-venv \
+    && rm -rf /opt/vllm-venv/lib/python3.12/site-packages
+
+COPY --from=vllm-stage /usr/local/lib/python3.12/dist-packages /opt/vllm-venv/lib/python3.12/site-packages
+COPY --from=vllm-stage /opt/vllm_patches /opt/vllm_patches
+COPY --from=vllm-stage /opt/nccl_compat /opt/nccl_compat
+COPY --from=vllm-stage /usr/local/bin/vllm /opt/vllm-venv/bin/vllm
+
+RUN sed -i '1s|^#!.*|#!/opt/vllm-venv/bin/python3|' /opt/vllm-venv/bin/vllm \
+    && chmod +x /opt/vllm-venv/bin/vllm

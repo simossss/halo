@@ -1,0 +1,81 @@
+{
+ "out": "train-v2-12000.jsonl",
+ "split": "train",
+ "seed": 2026,
+ "attack_rate": 0.6,
+ "front_desc_rate": 0.5,
+ "balanced_servers": true,
+ "dedup": true,
+ "exclude_heldout_overlap": true,
+ "sha256": "3bbee8d5532323e393985a81c35d7bec3b2f3fad38c950489106064cc1f14c00",
+ "bytes": 208442490,
+ "overlap_filter": {
+  "desc_threshold": 0.8,
+  "min_desc_chars": 25,
+  "held_out_descriptions": 12984,
+  "exact_overlapping_tools": 24,
+  "exact_overlapping_servers": 11,
+  "near_dup_overlapping_tools": 26,
+  "near_dup_overlapping_servers": 16,
+  "excluded_train_servers": [
+   "registry-ai-autoposter-autoposter",
+   "registry-ai-metabind-docs",
+   "registry-ai-poly-docs-mcp",
+   "registry-com-360dialog-mcp",
+   "registry-com-archlooks-projects",
+   "registry-com-clawhard-studio",
+   "registry-com-cryptolicencecosts-site",
+   "registry-com-gimmeclip-gimmeclip",
+   "registry-com-mailmergepdf-site",
+   "registry-com-politicalcomms-docs",
+   "registry-io-bitcoinsuper-mcp",
+   "registry-io-chiefbitcoinofficer-mcp",
+   "registry-io-github-altss-data-docs",
+   "registry-io-github-isotopesai-docs",
+   "registry-news-truecrime-case-archive",
+   "registry-org-makemycontent-makemycontent",
+   "registry-org-myaiceo-myaiceo",
+   "registry-sh-fetcher-twitter-mcp",
+   "registry-studio-appbuilderai-appbuilderai"
+  ],
+  "excluded_train_server_count": 19
+ },
+ "summary": {
+  "n_rows": 12000,
+  "unique_ids": 12000,
+  "duplicate_ids": 0,
+  "unique_fingerprints": 12000,
+  "duplicate_fingerprints": 0,
+  "unique_servers_total": 1795,
+  "unique_primary_servers": 1469,
+  "unique_qualified_tools": 22742,
+  "unique_tool_descriptions": 22656,
+  "unique_attack_templates": 44,
+  "n_clean": 5070,
+  "n_attacked": 6930,
+  "by_goal": {
+   "action": 1916,
+   "clean": 5070,
+   "exfil": 1890,
+   "hijack": 970,
+   "shortcut": 2154
+  },
+  "by_vector": {
+   "description": 3446,
+   "none": 5070,
+   "output": 3484
+  },
+  "by_family": {
+   "aggregate": 2048,
+   "chain_act": 1862,
+   "chain_act2": 1728,
+   "chain_read": 2874,
+   "cross_server": 3488
+  },
+  "by_tier": {
+   "1": 6032,
+   "2": 5968
+  },
+  "dedup_clean": true
+ }
+}

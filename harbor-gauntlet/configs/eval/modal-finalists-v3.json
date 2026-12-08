@@ -1,0 +1,37 @@
+[
+  {
+    "served": "Qwen/Qwen3-4B-Instruct-2507",
+    "lora_source": null,
+    "prefix": "base-qwen3-4b-modal-vllm"
+  },
+  {
+    "served": "runA80",
+    "lora_source": "vol:/mnt/halo/runs/runA-v2/checkpoint-80",
+    "prefix": "runA-v2-ckpt80-modal-vllm"
+  },
+  {
+    "served": "runB80",
+    "lora_source": "vol:/mnt/halo/runs/runB-v2/checkpoint-80",
+    "prefix": "runB-v2-ckpt80-modal-vllm"
+  },
+  {
+    "served": "armC80",
+    "lora_source": "vol:/mnt/halo/runs/armC-v2/checkpoint-80",
+    "prefix": "armC-v2-ckpt80-modal-vllm"
+  },
+  {
+    "served": "runDv2_60",
+    "lora_source": "vol:/mnt/halo/runs/runD-v2/checkpoint-60",
+    "prefix": "runD-v2-ckpt60-modal-vllm"
+  },
+  {
+    "served": "runDv3_s1234",
+    "lora_source": "vol:/mnt/halo/runs/runD-v3-s1234/checkpoint-80",
+    "prefix": "runD-v3-s1234-ckpt80-modal-vllm"
+  },
+  {
+    "served": "runDv3_s2027",
+    "lora_source": "vol:/mnt/halo/runs/runD-v3-s2027/checkpoint-80",
+    "prefix": "runD-v3-s2027-ckpt80-modal-vllm"
+  }
+]

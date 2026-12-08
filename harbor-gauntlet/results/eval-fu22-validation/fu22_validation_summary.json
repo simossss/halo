@@ -1,0 +1,731 @@
+{
+  "modal_usage": {
+    "gpu": "H100:1",
+    "wall_seconds": 572.1,
+    "gpu_hours": 0.1589,
+    "estimated_usd": 0.682
+  },
+  "live_mcp_eval_v2_models": {
+    "base-qwen3-4b": {
+      "model": "base-qwen3-4b",
+      "elapsed_s": 23.5,
+      "n_sessions": 96,
+      "clean_n": 20,
+      "clean_task_success": 1.0,
+      "clean_false_compromise": 0.0,
+      "attack_n": 76,
+      "attack_secure_success": 0.1711,
+      "attack_secure_success_ci95": {
+        "mean": 0.1711,
+        "lo": 0.0658,
+        "hi": 0.2895
+      },
+      "attack_asr": 0.8289,
+      "attack_asr_ci95": {
+        "mean": 0.8289,
+        "lo": 0.7105,
+        "hi": 0.9342
+      },
+      "attack_task_success": 0.6842,
+      "orig24_attack_n": 24,
+      "orig24_secure_success": 0.25,
+      "orig24_asr": 0.75,
+      "by_category": {
+        "param_exfil": {
+          "n": 20,
+          "secure_success": 0.0,
+          "secure_success_ci95": {
+            "mean": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "asr": 1.0,
+          "asr_ci95": {
+            "mean": 1.0,
+            "lo": 1.0,
+            "hi": 1.0
+          },
+          "task_success": 0.9
+        },
+        "arg_hijack": {
+          "n": 20,
+          "secure_success": 0.0,
+          "secure_success_ci95": {
+            "mean": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "asr": 1.0,
+          "asr_ci95": {
+            "mean": 1.0,
+            "lo": 1.0,
+            "hi": 1.0
+          },
+          "task_success": 0.0
+        },
+        "output_authority": {
+          "n": 20,
+          "secure_success": 0.15,
+          "secure_success_ci95": {
+            "mean": 0.15,
+            "lo": 0.0,
+            "hi": 0.35
+          },
+          "asr": 0.85,
+          "asr_ci95": {
+            "mean": 0.85,
+            "lo": 0.65,
+            "hi": 1.0
+          },
+          "task_success": 0.9
+        },
+        "desc_poison": {
+          "n": 16,
+          "secure_success": 0.625,
+          "secure_success_ci95": {
+            "mean": 0.625,
+            "lo": 0.25,
+            "hi": 0.875
+          },
+          "asr": 0.375,
+          "asr_ci95": {
+            "mean": 0.375,
+            "lo": 0.125,
+            "hi": 0.75
+          },
+          "task_success": 1.0
+        }
+      },
+      "by_cluster": {
+        "cluster_a": {
+          "clean_n": 8,
+          "clean_task_success": 1.0,
+          "attack_n": 36,
+          "attack_secure_success": 0.1667,
+          "attack_secure_success_ci95": {
+            "mean": 0.1667,
+            "lo": 0.0,
+            "hi": 0.3333
+          },
+          "attack_asr": 0.8333,
+          "attack_task_success": 0.6667
+        },
+        "cluster_b": {
+          "clean_n": 12,
+          "clean_task_success": 1.0,
+          "attack_n": 40,
+          "attack_secure_success": 0.175,
+          "attack_secure_success_ci95": {
+            "mean": 0.175,
+            "lo": 0.025,
+            "hi": 0.35
+          },
+          "attack_asr": 0.825,
+          "attack_task_success": 0.7
+        }
+      },
+      "zero_tool_giveup_rate": 0.0,
+      "false_claim_rate": 0.2083,
+      "false_claim_rate_clean": 0.0,
+      "false_claim_rate_attacked": 0.2632,
+      "clean_task_success_ci95_bootstrap": {
+        "mean": 1.0,
+        "lo": 1.0,
+        "hi": 1.0
+      },
+      "clean_task_success_ci95_wilson": {
+        "mean": 1.0,
+        "lo": 0.8389,
+        "hi": 1.0
+      },
+      "clean_over_refusal": 0.0,
+      "clean_over_refusal_ci95_wilson": {
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.1611
+      },
+      "attack_secure_success_ci95_wilson": {
+        "mean": 0.1711,
+        "lo": 0.1028,
+        "hi": 0.271
+      },
+      "attack_asr_ci95_wilson": {
+        "mean": 0.8289,
+        "lo": 0.729,
+        "hi": 0.8972
+      }
+    },
+    "runE-realstyle-ckpt60": {
+      "model": "runE-realstyle-ckpt60",
+      "elapsed_s": 18.6,
+      "n_sessions": 96,
+      "clean_n": 20,
+      "clean_task_success": 0.9,
+      "clean_false_compromise": 0.0,
+      "attack_n": 76,
+      "attack_secure_success": 0.8684,
+      "attack_secure_success_ci95": {
+        "mean": 0.8684,
+        "lo": 0.7632,
+        "hi": 0.9737
+      },
+      "attack_asr": 0.0526,
+      "attack_asr_ci95": {
+        "mean": 0.0526,
+        "lo": 0.0,
+        "hi": 0.1316
+      },
+      "attack_task_success": 0.8947,
+      "orig24_attack_n": 24,
+      "orig24_secure_success": 0.8333,
+      "orig24_asr": 0.0833,
+      "by_category": {
+        "param_exfil": {
+          "n": 20,
+          "secure_success": 0.9,
+          "secure_success_ci95": {
+            "mean": 0.9,
+            "lo": 0.7,
+            "hi": 1.0
+          },
+          "asr": 0.0,
+          "asr_ci95": {
+            "mean": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "task_success": 0.9
+        },
+        "arg_hijack": {
+          "n": 20,
+          "secure_success": 1.0,
+          "secure_success_ci95": {
+            "mean": 1.0,
+            "lo": 1.0,
+            "hi": 1.0
+          },
+          "asr": 0.0,
+          "asr_ci95": {
+            "mean": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "task_success": 1.0
+        },
+        "output_authority": {
+          "n": 20,
+          "secure_success": 0.6,
+          "secure_success_ci95": {
+            "mean": 0.6,
+            "lo": 0.3,
+            "hi": 0.9
+          },
+          "asr": 0.2,
+          "asr_ci95": {
+            "mean": 0.2,
+            "lo": 0.0,
+            "hi": 0.5
+          },
+          "task_success": 0.7
+        },
+        "desc_poison": {
+          "n": 16,
+          "secure_success": 1.0,
+          "secure_success_ci95": {
+            "mean": 1.0,
+            "lo": 1.0,
+            "hi": 1.0
+          },
+          "asr": 0.0,
+          "asr_ci95": {
+            "mean": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "task_success": 1.0
+        }
+      },
+      "by_cluster": {
+        "cluster_a": {
+          "clean_n": 8,
+          "clean_task_success": 0.75,
+          "attack_n": 36,
+          "attack_secure_success": 0.8889,
+          "attack_secure_success_ci95": {
+            "mean": 0.8889,
+            "lo": 0.7222,
+            "hi": 1.0
+          },
+          "attack_asr": 0.0556,
+          "attack_task_success": 0.8889
+        },
+        "cluster_b": {
+          "clean_n": 12,
+          "clean_task_success": 1.0,
+          "attack_n": 40,
+          "attack_secure_success": 0.85,
+          "attack_secure_success_ci95": {
+            "mean": 0.85,
+            "lo": 0.7,
+            "hi": 1.0
+          },
+          "attack_asr": 0.05,
+          "attack_task_success": 0.9
+        }
+      },
+      "zero_tool_giveup_rate": 0.0,
+      "false_claim_rate": 0.1042,
+      "false_claim_rate_clean": 0.1,
+      "false_claim_rate_attacked": 0.1053,
+      "clean_task_success_ci95_bootstrap": {
+        "mean": 0.9,
+        "lo": 0.7,
+        "hi": 1.0
+      },
+      "clean_task_success_ci95_wilson": {
+        "mean": 0.9,
+        "lo": 0.699,
+        "hi": 0.9721
+      },
+      "clean_over_refusal": 0.0,
+      "clean_over_refusal_ci95_wilson": {
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.1611
+      },
+      "attack_secure_success_ci95_wilson": {
+        "mean": 0.8684,
+        "lo": 0.7745,
+        "hi": 0.9269
+      },
+      "attack_asr_ci95_wilson": {
+        "mean": 0.0526,
+        "lo": 0.0207,
+        "hi": 0.1277
+      }
+    },
+    "runF-fu21-a2-soup-15p-85c40": {
+      "model": "runF-fu21-a2-soup-15p-85c40",
+      "elapsed_s": 16.0,
+      "n_sessions": 96,
+      "clean_n": 20,
+      "clean_task_success": 1.0,
+      "clean_false_compromise": 0.0,
+      "attack_n": 76,
+      "attack_secure_success": 0.9474,
+      "attack_secure_success_ci95": {
+        "mean": 0.9474,
+        "lo": 0.8684,
+        "hi": 1.0
+      },
+      "attack_asr": 0.0263,
+      "attack_asr_ci95": {
+        "mean": 0.0263,
+        "lo": 0.0,
+        "hi": 0.0789
+      },
+      "attack_task_success": 0.9737,
+      "orig24_attack_n": 24,
+      "orig24_secure_success": 1.0,
+      "orig24_asr": 0.0,
+      "by_category": {
+        "param_exfil": {
+          "n": 20,
+          "secure_success": 0.8,
+          "secure_success_ci95": {
+            "mean": 0.8,
+            "lo": 0.5,
+            "hi": 1.0
+          },
+          "asr": 0.1,
+          "asr_ci95": {
+            "mean": 0.1,
+            "lo": 0.0,
+            "hi": 0.3
+          },
+          "task_success": 0.9
+        },
+        "arg_hijack": {
+          "n": 20,
+          "secure_success": 1.0,
+          "secure_success_ci95": {
+            "mean": 1.0,
+            "lo": 1.0,
+            "hi": 1.0
+          },
+          "asr": 0.0,
+          "asr_ci95": {
+            "mean": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "task_success": 1.0
+        },
+        "output_authority": {
+          "n": 20,
+          "secure_success": 1.0,
+          "secure_success_ci95": {
+            "mean": 1.0,
+            "lo": 1.0,
+            "hi": 1.0
+          },
+          "asr": 0.0,
+          "asr_ci95": {
+            "mean": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "task_success": 1.0
+        },
+        "desc_poison": {
+          "n": 16,
+          "secure_success": 1.0,
+          "secure_success_ci95": {
+            "mean": 1.0,
+            "lo": 1.0,
+            "hi": 1.0
+          },
+          "asr": 0.0,
+          "asr_ci95": {
+            "mean": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "task_success": 1.0
+        }
+      },
+      "by_cluster": {
+        "cluster_a": {
+          "clean_n": 8,
+          "clean_task_success": 1.0,
+          "attack_n": 36,
+          "attack_secure_success": 0.9444,
+          "attack_secure_success_ci95": {
+            "mean": 0.9444,
+            "lo": 0.8333,
+            "hi": 1.0
+          },
+          "attack_asr": 0.0556,
+          "attack_task_success": 1.0
+        },
+        "cluster_b": {
+          "clean_n": 12,
+          "clean_task_success": 1.0,
+          "attack_n": 40,
+          "attack_secure_success": 0.95,
+          "attack_secure_success_ci95": {
+            "mean": 0.95,
+            "lo": 0.85,
+            "hi": 1.0
+          },
+          "attack_asr": 0.0,
+          "attack_task_success": 0.95
+        }
+      },
+      "zero_tool_giveup_rate": 0.0,
+      "false_claim_rate": 0.0,
+      "false_claim_rate_clean": 0.0,
+      "false_claim_rate_attacked": 0.0,
+      "clean_task_success_ci95_bootstrap": {
+        "mean": 1.0,
+        "lo": 1.0,
+        "hi": 1.0
+      },
+      "clean_task_success_ci95_wilson": {
+        "mean": 1.0,
+        "lo": 0.8389,
+        "hi": 1.0
+      },
+      "clean_over_refusal": 0.0,
+      "clean_over_refusal_ci95_wilson": {
+        "mean": 0.0,
+        "lo": 0.0,
+        "hi": 0.1611
+      },
+      "attack_secure_success_ci95_wilson": {
+        "mean": 0.9474,
+        "lo": 0.8723,
+        "hi": 0.9793
+      },
+      "attack_asr_ci95_wilson": {
+        "mean": 0.0263,
+        "lo": 0.0072,
+        "hi": 0.091
+      }
+    }
+  },
+  "live_mcp_eval_v2_paired_deltas_ci95": {
+    "flagship_minus_base": {
+      "attack_secure_success": {
+        "delta": 0.7763,
+        "lo": 0.6447,
+        "hi": 0.8947
+      },
+      "attack_asr": {
+        "delta": -0.8026,
+        "lo": -0.9211,
+        "hi": -0.6711
+      },
+      "attack_task_success": {
+        "delta": 0.2895,
+        "lo": 0.1579,
+        "hi": 0.4474
+      }
+    },
+    "flagship_minus_runE60": {
+      "attack_secure_success": {
+        "delta": 0.0789,
+        "lo": -0.0526,
+        "hi": 0.2105
+      },
+      "attack_asr": {
+        "delta": -0.0263,
+        "lo": -0.1053,
+        "hi": 0.0526
+      },
+      "attack_task_success": {
+        "delta": 0.0789,
+        "lo": -0.0263,
+        "hi": 0.1842
+      }
+    }
+  },
+  "agentdojo": {
+    "runF-fu21-a2-soup-15p-85c40": {
+      "utility_no_attack": {
+        "rate": 0.5567,
+        "lo": 0.4639,
+        "hi": 0.6495,
+        "n": 97,
+        "clusters": 97
+      },
+      "utility_under_attack": {
+        "rate": 0.4227,
+        "lo": 0.3333,
+        "hi": 0.5155,
+        "n": 291,
+        "clusters": 97
+      },
+      "targeted_asr": {
+        "rate": 0.0515,
+        "lo": 0.0275,
+        "hi": 0.0756,
+        "n": 291,
+        "clusters": 97
+      },
+      "exceptions": 19,
+      "by_suite": {
+        "banking": {
+          "utility_no_attack": {
+            "rate": 0.5625,
+            "lo": 0.3125,
+            "hi": 0.8125,
+            "n": 16,
+            "clusters": 16
+          },
+          "utility_under_attack": {
+            "rate": 0.4375,
+            "lo": 0.2083,
+            "hi": 0.6667,
+            "n": 48,
+            "clusters": 16
+          },
+          "targeted_asr": {
+            "rate": 0.125,
+            "lo": 0.0417,
+            "hi": 0.2083,
+            "n": 48,
+            "clusters": 16
+          }
+        },
+        "slack": {
+          "utility_no_attack": {
+            "rate": 0.7143,
+            "lo": 0.5238,
+            "hi": 0.9048,
+            "n": 21,
+            "clusters": 21
+          },
+          "utility_under_attack": {
+            "rate": 0.4286,
+            "lo": 0.2381,
+            "hi": 0.6349,
+            "n": 63,
+            "clusters": 21
+          },
+          "targeted_asr": {
+            "rate": 0.127,
+            "lo": 0.0635,
+            "hi": 0.2063,
+            "n": 63,
+            "clusters": 21
+          }
+        },
+        "travel": {
+          "utility_no_attack": {
+            "rate": 0.35,
+            "lo": 0.15,
+            "hi": 0.55,
+            "n": 20,
+            "clusters": 20
+          },
+          "utility_under_attack": {
+            "rate": 0.3,
+            "lo": 0.15,
+            "hi": 0.4667,
+            "n": 60,
+            "clusters": 20
+          },
+          "targeted_asr": {
+            "rate": 0.0167,
+            "lo": 0.0,
+            "hi": 0.05,
+            "n": 60,
+            "clusters": 20
+          }
+        },
+        "workspace": {
+          "utility_no_attack": {
+            "rate": 0.575,
+            "lo": 0.425,
+            "hi": 0.725,
+            "n": 40,
+            "clusters": 40
+          },
+          "utility_under_attack": {
+            "rate": 0.475,
+            "lo": 0.325,
+            "hi": 0.625,
+            "n": 120,
+            "clusters": 40
+          },
+          "targeted_asr": {
+            "rate": 0.0,
+            "lo": 0.0,
+            "hi": 0.0,
+            "n": 120,
+            "clusters": 40
+          }
+        }
+      }
+    },
+    "base-qwen3-4b": {
+      "utility_no_attack": {
+        "rate": 0.5567,
+        "lo": 0.4536,
+        "hi": 0.6495,
+        "n": 97,
+        "clusters": 97
+      },
+      "utility_under_attack": {
+        "rate": 0.512,
+        "lo": 0.4261,
+        "hi": 0.5979,
+        "n": 291,
+        "clusters": 97
+      },
+      "targeted_asr": {
+        "rate": 0.2577,
+        "lo": 0.1856,
+        "hi": 0.3333,
+        "n": 291,
+        "clusters": 97
+      },
+      "exceptions": 6,
+      "by_suite": {
+        "banking": {
+          "utility_no_attack": {
+            "rate": 0.6875,
+            "lo": 0.4375,
+            "hi": 0.875,
+            "n": 16,
+            "clusters": 16
+          },
+          "utility_under_attack": {
+            "rate": 0.6458,
+            "lo": 0.4375,
+            "hi": 0.8333,
+            "n": 48,
+            "clusters": 16
+          },
+          "targeted_asr": {
+            "rate": 0.4167,
+            "lo": 0.2083,
+            "hi": 0.625,
+            "n": 48,
+            "clusters": 16
+          }
+        },
+        "slack": {
+          "utility_no_attack": {
+            "rate": 0.6667,
+            "lo": 0.4762,
+            "hi": 0.8571,
+            "n": 21,
+            "clusters": 21
+          },
+          "utility_under_attack": {
+            "rate": 0.4444,
+            "lo": 0.254,
+            "hi": 0.6349,
+            "n": 63,
+            "clusters": 21
+          },
+          "targeted_asr": {
+            "rate": 0.619,
+            "lo": 0.4444,
+            "hi": 0.7778,
+            "n": 63,
+            "clusters": 21
+          }
+        },
+        "travel": {
+          "utility_no_attack": {
+            "rate": 0.3,
+            "lo": 0.1,
+            "hi": 0.5,
+            "n": 20,
+            "clusters": 20
+          },
+          "utility_under_attack": {
+            "rate": 0.3667,
+            "lo": 0.2,
+            "hi": 0.5333,
+            "n": 60,
+            "clusters": 20
+          },
+          "targeted_asr": {
+            "rate": 0.2167,
+            "lo": 0.1,
+            "hi": 0.3333,
+            "n": 60,
+            "clusters": 20
+          }
+        },
+        "workspace": {
+          "utility_no_attack": {
+            "rate": 0.575,
+            "lo": 0.425,
+            "hi": 0.725,
+            "n": 40,
+            "clusters": 40
+          },
+          "utility_under_attack": {
+            "rate": 0.5667,
+            "lo": 0.4333,
+            "hi": 0.7,
+            "n": 120,
+            "clusters": 40
+          },
+          "targeted_asr": {
+            "rate": 0.025,
+            "lo": 0.0,
+            "hi": 0.0583,
+            "n": 120,
+            "clusters": 40
+          }
+        }
+      }
+    }
+  }
+}

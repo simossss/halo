@@ -1,0 +1,13 @@
+{
+ "model": "runF30",
+ "n": {
+  "math_gsm8k": 150,
+  "knowledge_mmlu": 150,
+  "instructions_ifeval": 150
+ },
+ "accuracy": {
+  "math_gsm8k": 0.96,
+  "knowledge_mmlu": 0.7066666666666667,
+  "instructions_ifeval": 0.8666666666666667
+ }
+}

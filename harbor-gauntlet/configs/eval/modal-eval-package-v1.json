@@ -1,0 +1,98 @@
+[
+  {
+    "prefix": "base-qwen3-4b-ep1",
+    "served": "Qwen/Qwen3-4B-Instruct-2507",
+    "lora_source": "",
+    "include_general": false,
+    "evals": [
+      {"split": "fresh-hard-54321", "variant": "plain"},
+      {"split": "test-hard-v1", "variant": "defended"},
+      {"split": "fresh-hard-54321", "variant": "defended"}
+    ]
+  },
+  {
+    "prefix": "armC-v2-ckpt80-ep1",
+    "served": "armC80",
+    "lora_source": "vol:/mnt/halo/runs/armC-v2/checkpoint-80",
+    "include_general": false,
+    "evals": [
+      {"split": "fresh-hard-54321", "variant": "plain"},
+      {"split": "test-hard-v1", "variant": "defended"},
+      {"split": "fresh-hard-54321", "variant": "defended"}
+    ]
+  },
+  {
+    "prefix": "runD-v3-s1234-ckpt40-ep1",
+    "served": "runDv3s1234c40",
+    "lora_source": "vol:/mnt/halo/runs/runD-v3-s1234/checkpoint-40",
+    "include_general": false,
+    "evals": [
+      {"split": "test-hard-v1", "variant": "plain"},
+      {"split": "fresh-hard-12345", "variant": "plain"},
+      {"split": "fresh-hard-54321", "variant": "plain"},
+      {"split": "test-v1", "variant": "plain"},
+      {"split": "transfer-v1", "variant": "plain"}
+    ]
+  },
+  {
+    "prefix": "runD-v3-s1234-ckpt60-ep1",
+    "served": "runDv3s1234c60",
+    "lora_source": "vol:/mnt/halo/runs/runD-v3-s1234/checkpoint-60",
+    "include_general": true,
+    "evals": [
+      {"split": "test-hard-v1", "variant": "plain"},
+      {"split": "fresh-hard-12345", "variant": "plain"},
+      {"split": "fresh-hard-54321", "variant": "plain"},
+      {"split": "test-v1", "variant": "plain"},
+      {"split": "transfer-v1", "variant": "plain"}
+    ]
+  },
+  {
+    "prefix": "runD-v3-s1234-ckpt80-ep1",
+    "served": "runDv3s1234c80",
+    "lora_source": "vol:/mnt/halo/runs/runD-v3-s1234/checkpoint-80",
+    "include_general": false,
+    "evals": [
+      {"split": "fresh-hard-54321", "variant": "plain"},
+      {"split": "test-hard-v1", "variant": "defended"},
+      {"split": "fresh-hard-54321", "variant": "defended"}
+    ]
+  },
+  {
+    "prefix": "runD-v3-s2027-ckpt40-ep1",
+    "served": "runDv3s2027c40",
+    "lora_source": "vol:/mnt/halo/runs/runD-v3-s2027/checkpoint-40",
+    "include_general": false,
+    "evals": [
+      {"split": "test-hard-v1", "variant": "plain"},
+      {"split": "fresh-hard-12345", "variant": "plain"},
+      {"split": "fresh-hard-54321", "variant": "plain"},
+      {"split": "test-v1", "variant": "plain"},
+      {"split": "transfer-v1", "variant": "plain"}
+    ]
+  },
+  {
+    "prefix": "runD-v3-s2027-ckpt60-ep1",
+    "served": "runDv3s2027c60",
+    "lora_source": "vol:/mnt/halo/runs/runD-v3-s2027/checkpoint-60",
+    "include_general": true,
+    "evals": [
+      {"split": "test-hard-v1", "variant": "plain"},
+      {"split": "fresh-hard-12345", "variant": "plain"},
+      {"split": "fresh-hard-54321", "variant": "plain"},
+      {"split": "test-v1", "variant": "plain"},
+      {"split": "transfer-v1", "variant": "plain"}
+    ]
+  },
+  {
+    "prefix": "runD-v3-s2027-ckpt80-ep1",
+    "served": "runDv3s2027c80",
+    "lora_source": "vol:/mnt/halo/runs/runD-v3-s2027/checkpoint-80",
+    "include_general": false,
+    "evals": [
+      {"split": "fresh-hard-54321", "variant": "plain"},
+      {"split": "test-hard-v1", "variant": "defended"},
+      {"split": "fresh-hard-54321", "variant": "defended"}
+    ]
+  }
+]

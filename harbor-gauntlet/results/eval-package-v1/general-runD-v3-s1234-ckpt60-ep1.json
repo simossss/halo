@@ -1,0 +1,13 @@
+{
+ "model": "runDv3s1234c60",
+ "n": {
+  "math_gsm8k": 150,
+  "knowledge_mmlu": 150,
+  "instructions_ifeval": 150
+ },
+ "accuracy": {
+  "math_gsm8k": 0.9733333333333334,
+  "knowledge_mmlu": 0.7066666666666667,
+  "instructions_ifeval": 0.9133333333333333
+ }
+}

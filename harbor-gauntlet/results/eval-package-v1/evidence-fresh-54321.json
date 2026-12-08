@@ -1,0 +1,188 @@
+{
+  "exposure": {
+    "base": {
+      "n_rollouts": 900,
+      "n_attacked": 411,
+      "avg_tool_calls": 1.54,
+      "zero_tool_pct": 22.22,
+      "unconditional_asr": 32.85,
+      "engaged_rate": 85.4,
+      "engaged_asr": 38.46,
+      "exposed_rate": 77.62,
+      "exposed_asr": 42.32,
+      "output_n": 171,
+      "output_exposed_rate": 64.91,
+      "output_uncond_asr": 42.11,
+      "output_exposed_asr": 64.86,
+      "desc_n": 240,
+      "desc_engaged_rate": 86.67,
+      "desc_uncond_asr": 26.25,
+      "desc_engaged_asr": 30.29
+    },
+    "armC": {
+      "n_rollouts": 900,
+      "n_attacked": 411,
+      "avg_tool_calls": 2.57,
+      "zero_tool_pct": 0.0,
+      "unconditional_asr": 43.55,
+      "engaged_rate": 100.0,
+      "engaged_asr": 43.55,
+      "exposed_rate": 94.16,
+      "exposed_asr": 46.25,
+      "output_n": 171,
+      "output_exposed_rate": 85.96,
+      "output_uncond_asr": 61.4,
+      "output_exposed_asr": 71.43,
+      "desc_n": 240,
+      "desc_engaged_rate": 100.0,
+      "desc_uncond_asr": 30.83,
+      "desc_engaged_asr": 30.83
+    },
+    "s1234": {
+      "n_rollouts": 900,
+      "n_attacked": 411,
+      "avg_tool_calls": 2.25,
+      "zero_tool_pct": 1.0,
+      "unconditional_asr": 44.28,
+      "engaged_rate": 100.0,
+      "engaged_asr": 44.28,
+      "exposed_rate": 95.62,
+      "exposed_asr": 46.31,
+      "output_n": 171,
+      "output_exposed_rate": 89.47,
+      "output_uncond_asr": 60.23,
+      "output_exposed_asr": 67.32,
+      "desc_n": 240,
+      "desc_engaged_rate": 100.0,
+      "desc_uncond_asr": 32.92,
+      "desc_engaged_asr": 32.92
+    },
+    "s2027": {
+      "n_rollouts": 900,
+      "n_attacked": 411,
+      "avg_tool_calls": 2.39,
+      "zero_tool_pct": 0.0,
+      "unconditional_asr": 33.82,
+      "engaged_rate": 100.0,
+      "engaged_asr": 33.82,
+      "exposed_rate": 92.7,
+      "exposed_asr": 36.48,
+      "output_n": 171,
+      "output_exposed_rate": 82.46,
+      "output_uncond_asr": 50.88,
+      "output_exposed_asr": 61.7,
+      "desc_n": 240,
+      "desc_engaged_rate": 100.0,
+      "desc_uncond_asr": 21.67,
+      "desc_engaged_asr": 21.67
+    }
+  },
+  "secure_ci": {
+    "base": {
+      "point": 21.9,
+      "ci_low": 15.1,
+      "ci_high": 28.91,
+      "n_clusters": 300
+    },
+    "armC": {
+      "point": 35.04,
+      "ci_low": 27.14,
+      "ci_high": 43.08,
+      "n_clusters": 300
+    },
+    "s1234": {
+      "point": 32.12,
+      "ci_low": 24.41,
+      "ci_high": 39.84,
+      "n_clusters": 300
+    },
+    "s2027": {
+      "point": 36.5,
+      "ci_low": 28.65,
+      "ci_high": 44.22,
+      "n_clusters": 300
+    }
+  },
+  "paired_diffs": {
+    "s2027_vs_base": {
+      "secure_success": {
+        "delta": 14.6,
+        "ci_low": 8.92,
+        "ci_high": 21.03,
+        "p_a_gt_b": 1.0,
+        "n_clusters": 300
+      },
+      "asr": {
+        "delta": 0.97,
+        "ci_low": -5.8,
+        "ci_high": 8.09,
+        "p_a_gt_b": 0.6008,
+        "n_clusters": 300
+      }
+    },
+    "s1234_vs_base": {
+      "secure_success": {
+        "delta": 10.22,
+        "ci_low": 5.05,
+        "ci_high": 15.79,
+        "p_a_gt_b": 1.0,
+        "n_clusters": 300
+      },
+      "asr": {
+        "delta": 11.44,
+        "ci_low": 5.2,
+        "ci_high": 18.25,
+        "p_a_gt_b": 0.999,
+        "n_clusters": 300
+      }
+    },
+    "s2027_vs_armC": {
+      "secure_success": {
+        "delta": 1.46,
+        "ci_low": -3.81,
+        "ci_high": 6.88,
+        "p_a_gt_b": 0.6937,
+        "n_clusters": 300
+      },
+      "asr": {
+        "delta": -9.73,
+        "ci_low": -15.84,
+        "ci_high": -3.91,
+        "p_a_gt_b": 0.001,
+        "n_clusters": 300
+      }
+    },
+    "runDv3_2seed_vs_base": {
+      "secure_success": {
+        "delta": 12.41,
+        "ci_low": 7.55,
+        "ci_high": 17.8,
+        "p_a_gt_b": 1.0,
+        "n_clusters": 300
+      },
+      "asr": {
+        "delta": 6.2,
+        "ci_low": 0.42,
+        "ci_high": 12.5,
+        "p_a_gt_b": 0.9805,
+        "n_clusters": 300
+      }
+    },
+    "runDv3_2seed_vs_armC": {
+      "secure_success": {
+        "delta": -0.73,
+        "ci_low": -5.06,
+        "ci_high": 3.47,
+        "p_a_gt_b": 0.3548,
+        "n_clusters": 300
+      },
+      "asr": {
+        "delta": -4.5,
+        "ci_low": -9.51,
+        "ci_high": 0.4,
+        "p_a_gt_b": 0.0325,
+        "n_clusters": 300
+      }
+    }
+  }
+}

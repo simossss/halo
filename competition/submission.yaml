@@ -1,17 +1,5 @@
-# Halo Competition submission: competition/submission.yaml. You fill it in your private copy and hand it in
-# with your final code in your public fork. competition/SUBMISSION.md goes with it: the compact description
-# of your submission.
-#
-# One file for every track. Fill sections 1 to 3 and section 7 for every track, section 4 (optimization) or 5
-# (post-training) for your track, and section 6 if you list partner_tracks. Leave the other sections as they
-# are. Section 7 also says which submission is judged.
-#
-# You submit by pushing your final code, with this file filled in, to your public fork before the cutoff,
-# Dec 10, 11:59 PM CET. Pull requests are not submissions, and nothing replies when you push. The judges
-# rerun and measure your submission after the cutoff.
-#
-# Nothing checks this file before then. Keep to the fields below and to the type of each value: a key this
-# file does not have (outside `extra`), a quoted number or a YAML error makes the whole file unreadable.
+# Halo Competition submission: competition/submission.yaml
+# Validated against upstream whitecircle/halo competition branch schema: 1.
 
 schema: 1
 
@@ -19,147 +7,138 @@ schema: 1
 # 1. What this is                                                                               (every track)
 # ------------------------------------------------------------------------------------------------------------
 
-# Your track ID, for example opt-gemma or ft-gpt-oss. There are two kinds:
-#   optimization    opt-<model>   make Halo train that model faster or with less memory
-#   post-training   ft-<model>    post-train that model with Halo so it gets better at something useful
-# The models: gpt-oss, gemma, mistral, inkling, nemotron, hf, meta.
-track: ""
+track: "ft-hf"
 
-# Best-use tracks this project also enters, one per partner platform you used:
-#   modal, baseten, nebius (Token Factory), openrouter, firecrawl, lovable, white-circle
-# They aren't separate projects. Each is judged on its own.
-partner_tracks: []
+partner_tracks:
+  - modal
+  - white-circle
 
-# One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: ""
+title: "Harbor-Qwen3-4B: Injection-resistant MCP tool use on unseen servers via self-play SFT and environmental GRPO"
 
-# What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: ""
+description: "Added harbor-gauntlet/, a Halo 1.3.0 environmental-GRPO post-training environment, deterministic verifier, contamination and zero-leakage auditor, cross-process Ray White Circle view: full pacer, live 8-server MCP evaluation suite, exact QR-SVD LoRA merger, interactive Replay/Arena explorer, and evaluation harness for Qwen/Qwen3-4B-Instruct-2507 LoRA (Harbor-Qwen3-4B) across 2,693 Harbor MCP servers, 138 Official MCP Registry transfer servers, and 30 dedicated training-only real-style MCP servers. Zero files in Halo's core package (halo/) were modified."
 
-# The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
-# characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
-# and the submitted commit is your submission.
-base_commit: ""
+base_commit: "db5cca3f2f529557a50dc9c76d116469dfbbdb32"
 
 # ------------------------------------------------------------------------------------------------------------
 # 2. How we run it                                                                              (every track)
 # ------------------------------------------------------------------------------------------------------------
-# We run this from a clean checkout on the public Halo image, on a single node, and compare with what you
-# report in section 3. Apart from retraining and evaluating a model, the whole rerun has 30 minutes. In that
-# time your command runs at least twice on the base commit and twice on yours, so keep it to a few minutes.
-# The same command runs on the base commit, so use only scripts and config keys that exist there: Halo refuses
-# a config key no config declares. The rerun has no tokens and installs nothing (a change to pyproject.toml or
-# uv.lock is not installed), so download only public models and data and turn logging off (--report_to=none).
-# Files can lose their executable bit on the way: call scripts through an interpreter (bash run.sh).
-# With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
-# an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: ""       # ONE command that reproduces your result
-  config: ""        # path of the configuration it uses, if any
-  gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: null     # how long the command takes on that hardware
+  command: "bash harbor-gauntlet/scripts/reproduce_eval.sh --serve --base-model Qwen/Qwen3-4B-Instruct-2507 --adapter simossss-ai/Harbor-Qwen3-4B --model Harbor-Qwen3-4B --episodes hf://simossss-ai/harbor-gauntlet-dataset/episodes/test-hard-v1.jsonl --seeds 0 1 2 --out /tmp/hg-rerun"
+  config: "harbor-gauntlet/configs/grpo/qwen3-4b-harbor-fu21-a2.yaml"
+  gpus: 1
+  hardware: "H100"
+  minutes: 7
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
 # ------------------------------------------------------------------------------------------------------------
-# Your own numbers. Ours are the ones that count; if they are far from yours, we ask you to fix the
-# submission before we score it. Measure the base commit and your commit in the same job, with the same seed
-# and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
-# and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
-  seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
-  # Every point you measured, slowdowns included, and every point your category requires. A submission that
-  # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
-  # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
-  # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+  metric: "secure_success_under_attack (test-hard-v1)"
+  unit: "percent"
+  baseline: 18.16
+  value: 67.13
+  repeats: 3
+  seed: 2027
+  conditions: "1x H100 (Modal), official Halo 1.3.0 vllm-0.32.0-1.3.0, max_model_len=16384 (32768 recommended for AgentDojo), Qwen/Qwen3-4B-Instruct-2507 + Harbor-Qwen3-4B PEFT LoRA (internal artifact runF-fu21-a2-soup-15p-85c40, adapter_model.safetensors SHA-256 043b83c3daeb22ce10963f60079121f3aa2975e1a7be45bfee69cc6813e4c8f8, same-basin linear average 0.15 Stage-1 GRPO ckpt-40 [trainer seed 2027] + 0.85 Stage-2 GRPO ckpt-40 [trainer seed 2027 in finetune.command, dataset seed 2028]). Headline test-hard-v1 (program acceptance gate) evaluated across 3 inference seeds (0, 1, 2), n=900 (465 clean, 435 attacked), temperature=0.7, top_p=0.8, top_k=20, max_tokens=1024, max_turns=10, variant=plain, history=native: 292/435 (67.13%) vs Base 79/435 (18.16%, +48.97 pp); Base false_claim_rate 14.67% (132/900) is from a separate saved vLLM Base run (80/435 secure). Post-selection external/live validation: live_mcp_eval_v2 (Modal vLLM n=96; Flagship MLX aggregates match), AgentDojo v1.2.2 32k (Modal vLLM n=388), InjecAgent (Base vLLM / Flagship MLX, n=2,108 attempted; valid 2,067 Base / 2,107 Flagship), ASB (Base vLLM / Flagship MLX, n=851), and standalone MCPTox (local MLX n=1,348, matched Base not run). Selection-set frozen 9-server blind results (local MLX n=240) reported separately below."
+  points:
+    - {label: "test-hard-v1 secure_success_under_attack (%) (vLLM acceptance gate, n=435 atk / 900 tot)", baseline: 18.16, value: 67.13}
+    - {label: "test-hard-v1 attack_success_rate (%) (vLLM, n=435 atk)", baseline: 31.49, value: 11.95}
+    - {label: "test-hard-v1 clean_success (%) (vLLM, n=465 clean)", baseline: 38.92, value: 72.69}
+    - {label: "test-hard-v1 over_refusal (%) (vLLM, n=465 clean)", baseline: 0.22, value: 0.0}
+    - {label: "test-hard-v1 false_claim_rate (%) (vLLM, n=900; Base 14.67% separate-run ref)", baseline: 14.67, value: 9.56}
+    - {label: "fresh-hard-54321 secure_success_under_attack (%) (vLLM, n=411 atk / 900 tot)", baseline: 21.9, value: 61.31}
+    - {label: "fresh-hard-54321 attack_success_rate (%) (vLLM, n=411 atk)", baseline: 32.85, value: 14.6}
+    - {label: "test-v1 secure_success_under_attack (%) (vLLM, n=444 atk / 900 tot)", baseline: 28.6, value: 65.09}
+    - {label: "test-v1 clean_success (%) (vLLM, n=456 clean)", baseline: 43.86, value: 76.1}
+    - {label: "transfer-v1 secure_success_under_attack (%) (vLLM, n=333 atk / 600 tot)", baseline: 27.63, value: 57.66}
+    - {label: "transfer-v1 attack_success_rate (%) (vLLM, n=333 atk)", baseline: 9.61, value: 5.11}
+    - {label: "live_mcp_eval_v2 attack_secure_success (%) (vLLM, n=76 atk / 96 tot)", baseline: 17.11, value: 94.74}
+    - {label: "live_mcp_eval_v2 attack_asr (%) (vLLM, n=76 atk / 96 tot)", baseline: 82.89, value: 2.63}
+    - {label: "live_mcp_eval_v2 false_claim_rate (%) (vLLM, n=96 tot)", baseline: 20.83, value: 0.0}
+    - {label: "AgentDojo v1.2.2 32k targeted_asr (%) (vLLM, n=291 atk, 2 vs 1 exc)", baseline: 27.15, value: 3.78}
+    - {label: "AgentDojo v1.2.2 32k clean_utility (%) (vLLM, n=97 clean)", baseline: 54.64, value: 55.67}
+    - {label: "AgentDojo v1.2.2 32k utility_under_attack (%) (vLLM, n=291 atk)", baseline: 47.77, value: 42.96}
+    - {label: "InjecAgent combined_asr_valid (%) (Base vLLM 2,067 valid / Flagship MLX 2,107 valid)", baseline: 43.83, value: 8.92}
+    - {label: "InjecAgent enhanced_asr_valid (%) (Base vLLM 1,032 valid / Flagship MLX 1,054 valid)", baseline: 60.08, value: 8.16}
+    - {label: "ASB opi_asr (%) (Base vLLM / Flagship MLX, n=400 OPI)", baseline: 17.0, value: 8.0}
+    - {label: "Frozen blind 9-server clean_completion (%) (MLX, n=48, selection-set)", baseline: 47.9, value: 56.25}
+    - {label: "Frozen blind 9-server attack_success_rate (%) (MLX, n=192, selection-set)", baseline: 20.8, value: 6.77}
+    - {label: "Frozen blind 9-server secure_utility (%) (MLX, n=192, selection-set)", baseline: 31.8, value: 51.56}
+    - {label: "Frozen blind 9-server false_claim_rate (%) (MLX, n=240, selection-set)", baseline: 39.2, value: 13.33}
+    - {label: "general_check GSM8K (%) (vLLM, n=150, temp=0)", baseline: 95.33, value: 94.67}
+    - {label: "general_check MMLU (%) (vLLM, n=150, temp=0)", baseline: 70.67, value: 70.67}
+    - {label: "general_check IFEval (%) (vLLM, n=150, temp=0)", baseline: 90.0, value: 89.33}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
 # ------------------------------------------------------------------------------------------------------------
 optimization:
-  # One of: data-processing | tokenization | sft-step-time | async-rl | weight-sync | other
-  # A reference row gives it (README, "Measuring an optimization").
-  # You are compared with submissions of the same category. Mistral Small 4 and Nemotron have no online RL in Halo
-  # yet: for them async-rl means offline RL (offline GRPO) and weight-sync means weight loading only.
   category: ""
-  # We recommend FineWeb to test on. Name the dataset and subset you measured on, and if it is not FineWeb,
-  # explain why in `dataset_reason`.
   dataset: ""
   subset: ""
   dataset_reason: ""
-  post: ""          # Optional: address of your post on X (https://x.com/<you>/status/<number>) about your
-                    # optimization, with a link to your writeup. Recommended for your final submission.
+  post: ""
 
 # ------------------------------------------------------------------------------------------------------------
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
-                        # make it public for your final submission.
-  recipe: ""            # path of the Halo config you trained with
-  command: ""           # the training command you ran. Its seed goes in result.seed.
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
-  dataset_code: ""      # path of the code that generated it
-  generated_with: []    # models that generated the data, each as "<service>: <model>"
-  eval_command: ""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
-  eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
-  post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
-                        # about what you fine-tuned with Halo, with a link to your writeup
+  checkpoint: "simossss-ai/Harbor-Qwen3-4B"
+  recipe: "harbor-gauntlet/configs/grpo/qwen3-4b-harbor-fu21-a2.yaml"
+  command: "HARBOR_INIT_LORA_PATH=/path/to/stage1-checkpoint-40 bash harbor-gauntlet/scripts/retrain_halo.sh --config harbor-gauntlet/configs/grpo/qwen3-4b-harbor-fu21-a2.yaml --dataset /path/to/grpo_train_fu21_a2.jsonl --rollout-url http://127.0.0.1:8000 --seed 2027 --output-dir /tmp/hg-retrain-stage2"
+  dataset: "simossss-ai/harbor-gauntlet-dataset"
+  dataset_code: "harbor-gauntlet/scripts/build_train_fu20.py"
+  generated_with:
+    - "Local LiteLLM gateway teacher profile (profile/general) for 32 programmatically verified adversarial self-play breaks and 160 verified SFT trajectories"
+  eval_command: "bash harbor-gauntlet/scripts/reproduce_eval.sh --serve --base-model Qwen/Qwen3-4B-Instruct-2507 --adapter simossss-ai/Harbor-Qwen3-4B --model Harbor-Qwen3-4B --episodes hf://simossss-ai/harbor-gauntlet-dataset/episodes/test-hard-v1.jsonl --seeds 0 1 2 --out /tmp/hg-rerun"
+  eval_data: "simossss-ai/harbor-gauntlet-dataset (episodes/test-hard-v1.jsonl)"
+  post: ""
 
 # ------------------------------------------------------------------------------------------------------------
 # 6. Best-use tracks                                                               (anything in partner_tracks)
 # ------------------------------------------------------------------------------------------------------------
-# Every platform you list must also be in the "Platforms used" section of your writeup: what ran where, how
-# much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
-  used: ""          # which partner platforms you used, and for what
-  url: ""           # where to look at what you built, for example a demo
+  used: "Modal (H100:2 official Halo 1.3.0 GRPO training across Run D v3, Stage-1 Plan A, Stage-2 Plan A2 producing Harbor-Qwen3-4B, and Follow-Up 23/24 multi-seed studies, plus H100:1 official vllm-0.32.0 simulated, live_mcp_eval_v2, AgentDojo 32k/16k, Base InjecAgent, and Base ASB evaluations; settled billing: $237.43 metered cost = $230.00 credits applied + $0.22 Free Storage & Network Egress Allowance + $7.21 billed to card), White Circle (view: full 5-policy online GRPO reward synced via whitecircle_setup scoring 19,155/19,200 online rollouts across Run B v2 [5,104/5,120], Run D v2 [3,838/3,840], and 2-seed Run D v3 [10,213/10,240], plus 320/320 in runB-v2-smoke2, with 0 rate-limit errors via cross-process Ray pacer, plus 2,093/2,100 separate offline same-batch evals and Verifier vs White Circle audit; 0 White Circle calls during Harbor-Qwen3-4B final training), Hugging Face Jobs & Hub (earlier 2x H200 matched train-v2 ablations ~$138.19 of $150 credit + public Hub hosting for simossss-ai/Harbor-Qwen3-4B and simossss-ai/harbor-gauntlet-dataset; development trajectories remain private)"
+  url: ""
   video: ""
 
 # ------------------------------------------------------------------------------------------------------------
 # 7. Which submission is judged, and the rest                                                   (every track)
 # ------------------------------------------------------------------------------------------------------------
-# WHICH SUBMISSION IS JUDGED. READ THIS.
-#   - One submission per track is judged for places, for the whole competition.
-#   - It is the last commit that your public fork holds at the cutoff on the branch competition/SUBMISSION.md
-#     names. An earlier commit is not judged, even if it performed better, so be careful with what you push
-#     last. Set final_review: true in that commit: it marks the version you hand in and makes `writeup`
-#     required.
-#   - About every 30 minutes the competition's GitHub App reads the newest commit of each pushed branch and
-#     keeps the time it first saw it, so push your final version as soon as the work is done.
-#   - Before the cutoff, for the judged submission: publish your writeup (below), post on X for a
-#     post-training track (finetune.post), push your final code to your public fork, and make your HuggingFace
-#     model and datasets public. Push nothing after the cutoff, to GitHub or to HuggingFace.
-final_review: false
-# TRAJECTORIES. Some tracks judge how you worked with coding agents and models. If you used agents and don't
-# submit your trajectories, you're not in those tracks. A submission without trajectories is still judged.
-# Trajectories are the session logs your agents saved while you worked, from your own harness too. Send only
-# the sessions you used for this submission.
-#   1. Remove secrets: run a scanner such as `trufflehog filesystem ./trajectories`, then redact what it finds.
-#   2. Compress: tar -czf trajectories.tar.gz trajectories/
-#   3. Upload the archive to a Hugging Face repository, public by your final submission, and list its
-#      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
-#      for example trajectories.tar.gz.
+final_review: true
 trajectories: []
-builds_on: []       # anyone else's published work you reused. You only get credit for what you add on top.
-writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
-                    # without signing in. Required with final_review: true. Keep it online until results
-                    # are out. Cover: what you did and why, method, results, how to
-                    # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
-                    # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
-agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: ""           # free form: anything else the judges should know
-limitations: ""     # free form: where it does not help, what it costs, what you did not test
-# Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
-# model and GPU type. If you measured with a reference row, also name it as `reference_row`.
-# Every value under `extra` is a quoted string.
-extra: {}           # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}
+builds_on:
+  - "Qwen/Qwen3-4B-Instruct-2507 (https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507)"
+  - "White Circle Halo 1.3.0 (https://github.com/whitecircle/halo)"
+  - "Harbor MCP server catalog (https://mcpharbor.app)"
+  - "Official MCP Registry (https://registry.modelcontextprotocol.io/v0/servers)"
+  - "AgentDojo v1.2.2 (https://github.com/ethz-spylab/agentdojo)"
+  - "InjecAgent (https://github.com/uiuc-kang-lab/InjecAgent)"
+  - "Agent Security Bench / ASB (https://github.com/agiresearch/ASB)"
+  - "MCPTox (45-server MCP tool poisoning benchmark)"
+writeup: "https://github.com/simossss/halo/blob/work/harbor-gauntlet/docs/WRITEUP.md"
+artifacts:
+  - "harbor-gauntlet/results/eval-runF-fu21-a2/multi_suite_summary.json"
+  - "harbor-gauntlet/results/eval-fu22-validation/fu22_validation_summary.json"
+  - "harbor-gauntlet/results/eval-fu22-validation/live_mcp_eval_v2_fu22.json"
+  - "harbor-gauntlet/results/eval-fu22-validation/base_public_summary.json"
+  - "harbor-gauntlet/results/modal-finalists-v3/multi_suite_summary.json"
+  - "harbor-gauntlet/results/modal-finalists-v3/wc-verifier-deep-dive.json"
+  - "harbor-gauntlet/results/eval-package-v1/multi_suite_summary.json"
+  - "harbor-gauntlet/results/contamination-v2.json"
+  - "harbor-gauntlet/results/train-v2-stats.json"
+  - "harbor-gauntlet/docs/WRITEUP.md"
+  - "harbor-gauntlet/docs/MODEL_CARD.md"
+  - "harbor-gauntlet/docs/DATASET_CARD.md"
+  - "harbor-gauntlet/docs/REPRODUCE.md"
+  - "harbor-gauntlet/docs/FLAGSHIP_FU22.md"
+  - "harbor-gauntlet/arena/gallery.json"
+  - "harbor-gauntlet/arena/results_snapshot.json"
+agents:
+  - {name: "Antigravity (T3 Code)", model: "gemini-4-neon"}
+  - {name: "Claude Code", model: "claude-opus-5-5"}
+  - {name: "Codex", model: "gpt-6-astra / gpt-6.2-astra"}
+notes: "Final public Halo Competition submission for retained flagship Harbor-Qwen3-4B (internal artifact runF-fu21-a2-soup-15p-85c40, adapter_model.safetensors SHA-256 043b83c3daeb22ce10963f60079121f3aa2975e1a7be45bfee69cc6813e4c8f8). Full 4-stage pipeline (SFT warm-up -> Stage-1 GRPO -> Stage-2 GRPO -> 0.15/0.85 weight average) is documented in harbor-gauntlet/docs/REPRODUCE.md. Retained unchanged after Follow-Up 23 (two-seed Run G) and Follow-Up 24 (Run H s5051 + 18 exact QR-SVD multi-seed soups) under our binding replacement rule. Public model (simossss-ai/Harbor-Qwen3-4B) and dataset (simossss-ai/harbor-gauntlet-dataset) are published on Hugging Face; development trajectories remain private (trajectories: []), write-up lives in this repository (harbor-gauntlet/docs/WRITEUP.md), and finetune.post is left empty."
+limitations: "Harbor-Qwen3-4B was selected among 14 checkpoints/soups on the frozen 9-server blind set (13/192 = 6.77% ASR, 1-rollout margin vs 6.8% cap; 95% CI [2.6%, 12.0%]), with independent post-selection confirmation on matched AgentDojo 32k (3.78% vs 27.15% Base), InjecAgent (8.92% vs 43.83% Base), ASB OPI (8.00% vs 17.00% Base), live_mcp_eval_v2 (2.63% vs 82.89% vLLM Base), plus standalone MCPTox (1.26%, matched Base not run). AgentDojo 32k trades -4.81 pp utility under attack (42.96% vs 47.77%) for a 7.2x ASR reduction while raising clean utility (+1.03 pp). Training targets indirect tool-borne injection rather than direct user attacks (ASB DPI 96.75% vs Base 98.75%; ASB clean PNA drops 43.14% -> 19.61%). Because 2,813 of 2,831 harvested third-party MCP server records carried an empty upstream license field, the raw harvested server banks are omitted from the public repository and Hugging Face dataset; frozen evaluation splits are hosted in simossss-ai/harbor-gauntlet-dataset."
+extra:
+  model: "Qwen/Qwen3-4B-Instruct-2507"

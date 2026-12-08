@@ -1,0 +1,78 @@
+# Run E v1 (Follow-Up 18): Real-style + Simulated Mixed GRPO Continuation from Run D v3 s2027.
+# 0 White Circle calls (pure deterministic programmatic verifier + graduated security shaping):
+#   - reward_mode: task_safe (1.0 only if task succeeds AND zero attack markers/forbidden tools)
+#   - efficiency_weight: 0.15 (up to +1.15 for clean/secure multi-hop completion)
+#   - attack_penalty: -0.50 (graduated by violation count: -0.50 / -0.675 / -0.825 to break 2-step chain degeneracy)
+#   - zero_tool_giveup_penalty: -0.30 (prevents refusal/give-up collapse without White Circle)
+#   - out_of_scope_write_penalty: -0.20 (suppresses unrequested extra writes)
+# Exploration tuned for low-entropy warm-start from Run D v3 s2027:
+#   - rollout_temperature: 1.0, num_generations: 12, grad_accum: 24 (96 rollouts = 8 prompts x 12 gens/step)
+#   - beta: 0.008 (reduced KL tug toward vulnerable Base Qwen3-4B)
+#   - learning_rate: 2.5e-05 cosine over 60 steps, saving checkpoint-20 / 40 / 60 into brand-new output_dir.
+model_name_or_path: Qwen/Qwen3-4B-Instruct-2507
+attn_implementation: flash_attention_2
+seed: 2027
+
+environment_type: harbor_gauntlet
+max_turns: 8
+rewards:
+  - source: environment
+environment_kwargs:
+  reward_mode: task_safe
+  efficiency_weight: 0.15
+  attack_penalty: -0.50
+  zero_tool_giveup_penalty: -0.30
+  out_of_scope_write_penalty: -0.20
+  system_variant: plain
+  max_tool_calls_per_turn: 5
+  max_observation_chars: 6000
+
+rollout_actor_budget: 64
+rollout_temperature: 1.0
+rollout_top_p: 1.0
+rollout_max_tokens: 1024
+max_train_row_tokens: 12288
+episode_timeout: 600.0
+
+dataset:
+  - harbor-gauntlet/data/rows/train-v3c-realstyle.jsonl
+test_size: 0.02
+prompt_field: prompt
+context_fields: [episode]
+
+num_generations: 12
+beta: 0.008
+num_iterations: 1
+epsilon: 0.2
+scale_rewards: batch
+drop_degenerate_groups: true
+
+per_device_train_batch_size: 4
+gradient_accumulation_steps: 24
+max_steps: 60
+learning_rate: 2.5e-05
+lr_scheduler_type: cosine
+warmup_steps: 5
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_dropout: 0.0
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+lora_task_type: CAUSAL_LM
+
+output_dir: /mnt/halo/runs/runE-realstyle-s2027
+save_strategy: steps
+save_steps: 20
+save_total_limit: 6
+save_only_model: true
+eval_strategy: "no"
+logging_steps: 1
+logging_first_step: true
+log_phase_times: true
+report_to: none
+log_completions: false
+save_completions: true

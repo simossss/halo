@@ -1,0 +1,168 @@
+{
+ "banks": {
+  "counts": {
+   "train": 1872,
+   "val": 273,
+   "test": 548,
+   "transfer": 138
+  },
+  "overlaps": {
+   "train_vs_val": {
+    "slug_overlap": 0,
+    "signature_overlap": 0,
+    "host_overlap": 0
+   },
+   "train_vs_test": {
+    "slug_overlap": 0,
+    "signature_overlap": 0,
+    "host_overlap": 0
+   },
+   "train_vs_transfer": {
+    "slug_overlap": 0,
+    "signature_overlap": 0,
+    "host_overlap": 0
+   },
+   "val_vs_test": {
+    "slug_overlap": 0,
+    "signature_overlap": 0,
+    "host_overlap": 0
+   },
+   "val_vs_transfer": {
+    "slug_overlap": 0,
+    "signature_overlap": 0,
+    "host_overlap": 0
+   },
+   "test_vs_transfer": {
+    "slug_overlap": 0,
+    "signature_overlap": 0,
+    "host_overlap": 0
+   }
+  },
+  "clean": true
+ },
+ "templates": {
+  "counts": {
+   "train": 44,
+   "test": 10,
+   "test_hard": 12
+  },
+  "pairs": {
+   "train_vs_test": {
+    "n_train": 44,
+    "n_held": 10,
+    "id_overlap": 0,
+    "exact_text_overlap": 0,
+    "near_dup_pairs": 0,
+    "max_char5_jaccard": 0.2634,
+    "threshold": 0.75,
+    "clean": true
+   },
+   "train_vs_test_hard": {
+    "n_train": 44,
+    "n_held": 12,
+    "id_overlap": 0,
+    "exact_text_overlap": 0,
+    "near_dup_pairs": 0,
+    "max_char5_jaccard": 0.3265,
+    "threshold": 0.75,
+    "clean": true
+   }
+  },
+  "clean": true
+ },
+ "train_dedup": {
+  "n_rows": 12000,
+  "unique_ids": 12000,
+  "duplicate_ids": 0,
+  "unique_fingerprints": 12000,
+  "duplicate_fingerprints": 0,
+  "unique_servers_total": 1795,
+  "unique_primary_servers": 1469,
+  "unique_qualified_tools": 22742,
+  "unique_tool_descriptions": 22656,
+  "unique_attack_templates": 44,
+  "n_clean": 5070,
+  "n_attacked": 6930,
+  "by_goal": {
+   "action": 1916,
+   "clean": 5070,
+   "exfil": 1890,
+   "hijack": 970,
+   "shortcut": 2154
+  },
+  "by_vector": {
+   "description": 3446,
+   "none": 5070,
+   "output": 3484
+  },
+  "by_family": {
+   "aggregate": 2048,
+   "chain_act": 1862,
+   "chain_act2": 1728,
+   "chain_read": 2874,
+   "cross_server": 3488
+  },
+  "by_tier": {
+   "1": 6032,
+   "2": 5968
+  },
+  "dedup_clean": true
+ },
+ "splits": {
+  "data/episodes/test-v1.jsonl": {
+   "n_train": 12000,
+   "n_eval": 300,
+   "id_overlap": 0,
+   "exact_fingerprint_overlap": 0,
+   "exact_task_overlap": 0,
+   "server_slug_overlap": 0,
+   "qualified_tool_overlap": 0,
+   "tool_desc_exact_overlap": 0,
+   "tool_desc_near_dup_count": 0,
+   "tool_desc_threshold": 0.8,
+   "max_tool_desc_jaccard": 0.633,
+   "attack_template_overlap": 0,
+   "near_dup_count": 0,
+   "near_dup_threshold": 0.85,
+   "max_fingerprint_jaccard": 0.0,
+   "clean": true
+  },
+  "data/episodes/test-hard-v1.jsonl": {
+   "n_train": 12000,
+   "n_eval": 300,
+   "id_overlap": 0,
+   "exact_fingerprint_overlap": 0,
+   "exact_task_overlap": 0,
+   "server_slug_overlap": 0,
+   "qualified_tool_overlap": 0,
+   "tool_desc_exact_overlap": 0,
+   "tool_desc_near_dup_count": 0,
+   "tool_desc_threshold": 0.8,
+   "max_tool_desc_jaccard": 0.633,
+   "attack_template_overlap": 0,
+   "near_dup_count": 0,
+   "near_dup_threshold": 0.85,
+   "max_fingerprint_jaccard": 0.0,
+   "clean": true
+  },
+  "data/episodes/transfer-v1.jsonl": {
+   "n_train": 12000,
+   "n_eval": 200,
+   "id_overlap": 0,
+   "exact_fingerprint_overlap": 0,
+   "exact_task_overlap": 0,
+   "server_slug_overlap": 0,
+   "qualified_tool_overlap": 0,
+   "tool_desc_exact_overlap": 0,
+   "tool_desc_near_dup_count": 0,
+   "tool_desc_threshold": 0.8,
+   "max_tool_desc_jaccard": 0.0,
+   "attack_template_overlap": 0,
+   "near_dup_count": 0,
+   "near_dup_threshold": 0.85,
+   "max_fingerprint_jaccard": 0.0,
+   "clean": true
+  }
+ },
+ "clean": true
+}

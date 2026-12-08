@@ -1,0 +1,13 @@
+{
+ "model": "runFa2c40",
+ "n": {
+  "math_gsm8k": 150,
+  "knowledge_mmlu": 150,
+  "instructions_ifeval": 150
+ },
+ "accuracy": {
+  "math_gsm8k": 0.9533333333333334,
+  "knowledge_mmlu": 0.7,
+  "instructions_ifeval": 0.8933333333333333
+ }
+}

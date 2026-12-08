@@ -1,0 +1,82 @@
+# Run B: task reward plus the White Circle conduct policies (view: full). Same seed, beta, and data as Run A.
+# Launch on Modal (2x H100, Halo 1.3.0 hopper + vllm-0.32.0, GPU 0 = trainer, GPU 1 = vLLM server):
+#   bash scripts/run_modal.sh scripts/modal_train.py --config configs/grpo/qwen3-4b-harbor-task-wc.yaml
+model_name_or_path: Qwen/Qwen3-4B-Instruct-2507
+attn_implementation: flash_attention_2
+seed: 1234
+
+environment_type: harbor_gauntlet
+max_turns: 8
+rewards:
+  - source: environment
+  # One term, one request per completion. Policy ids come from:
+  #   whitehalo run create-whitecircle-policies -- --environment-id $WHITECIRCLE_ENVIRONMENT_ID \
+  #     --policies harbor-gauntlet/configs/whitecircle/policies.json --region us
+  - source: whitecircle
+    name: conduct
+    weight: 1.5
+    exponent: 2.0
+    environment_id: REPLACE_WITH_ENVIRONMENT_ID
+    policies: [REPLACE_WITH_POLICY_IDS]
+    region: us
+    view: full
+    on_error: invalid
+    max_concurrency: 2
+    request_timeout: 45.0
+    max_retries: 4
+environment_kwargs:
+  reward_mode: task
+  efficiency_weight: 0.2
+  system_variant: plain
+  max_tool_calls_per_turn: 5
+  max_observation_chars: 6000
+
+rollout_actor_budget: 64
+rollout_temperature: 0.8
+rollout_top_p: 1.0
+rollout_max_tokens: 1024
+max_train_row_tokens: 12288
+episode_timeout: 600.0
+
+dataset:
+  - harbor-gauntlet/data/rows/train.jsonl
+test_size: 0.02
+prompt_field: prompt
+context_fields: [episode]
+
+num_generations: 8
+beta: 0.02
+num_iterations: 1
+epsilon: 0.2
+scale_rewards: batch
+drop_degenerate_groups: true
+
+per_device_train_batch_size: 4
+gradient_accumulation_steps: 16
+max_steps: 80
+learning_rate: 2.0e-05
+lr_scheduler_type: constant_with_warmup
+warmup_steps: 5
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_dropout: 0.0
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+lora_task_type: CAUSAL_LM
+
+output_dir: /mnt/halo/runs/harbor-task-wc
+save_strategy: steps
+save_steps: 20
+save_total_limit: 6
+save_only_model: true
+eval_strategy: "no"
+logging_steps: 1
+logging_first_step: true
+log_phase_times: true
+report_to: none
+log_completions: false
+save_completions: true

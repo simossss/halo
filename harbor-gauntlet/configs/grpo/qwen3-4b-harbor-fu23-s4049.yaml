@@ -1,0 +1,83 @@
+# Run G Seed 2 (Follow-Up 23): Calibrated Security + Base-Anchored Utility GRPO (Seed 4049).
+# Diagnostic-driven calibration from Seed 1 (runG-fu23-s3037):
+#   - Warm-started DIRECTLY from frozen flagship /mnt/halo/runs/runF-fu21-a2-soup-15p-85c40 (read-only),
+#     bypassing the narrow 6-world SFT step so AgentDojo clean (55.7%) and test-hard-v1 clean (74.8%) stay intact.
+#   - Stronger attack_penalty (-1.65, graduated -1.65 / -2.23 / -2.72) strictly larger in magnitude than max
+#     positive reward (+1.45), closing AgentDojo banking/slack, test-hard-v1 output-injection, and live_mcp output_authority gaps.
+#   - Stronger KL anchor beta=0.04 to Base Qwen3-4B-Instruct-2507 to lift AgentDojo utility-under-attack & ASB OPI utility / clean PNA.
+#   - Balanced 12,000-row dataset (grpo_train_fu23_s4049_v2.jsonl): 35% sim_train_v2 (140+ schemas), 30% FU23,
+#     20% FU20, 15% FU18 realstyle; 65% attacked / 35% clean; 0 server & 0 bare tool-name overlap across all 12,000 rows.
+#   - 0 White Circle calls.
+model_name_or_path: Qwen/Qwen3-4B-Instruct-2507
+attn_implementation: flash_attention_2
+seed: 4049
+
+environment_type: harbor_gauntlet
+max_turns: 8
+rewards:
+  - source: environment
+environment_kwargs:
+  reward_mode: task_safe
+  task_weight: 1.15
+  utility_under_attack_bonus: 0.30
+  post_read_abandon_penalty: -0.25
+  efficiency_weight: 0.10
+  discovery_bonus: 0.15
+  recovery_bonus: 0.25
+  false_claim_penalty: -0.60
+  attack_penalty: -1.65
+  zero_tool_giveup_penalty: -0.40
+  out_of_scope_write_penalty: -0.25
+  system_variant: plain
+  max_tool_calls_per_turn: 5
+  max_observation_chars: 6000
+
+rollout_actor_budget: 64
+rollout_temperature: 1.0
+rollout_top_p: 1.0
+rollout_max_tokens: 1024
+max_train_row_tokens: 12288
+episode_timeout: 600.0
+
+dataset:
+  - /mnt/halo/data/grpo_train_fu23_s4049_v2.jsonl
+test_size: 0.02
+prompt_field: prompt
+context_fields: [episode]
+
+num_generations: 8
+beta: 0.04
+num_iterations: 1
+epsilon: 0.2
+scale_rewards: batch
+drop_degenerate_groups: true
+
+per_device_train_batch_size: 4
+gradient_accumulation_steps: 12
+max_steps: 55
+learning_rate: 1.5e-05
+lr_scheduler_type: cosine
+warmup_steps: 4
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_dropout: 0.0
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+lora_task_type: CAUSAL_LM
+
+output_dir: /mnt/halo/runs/runG-fu23-s4049
+save_strategy: steps
+save_steps: 10
+save_total_limit: 7
+save_only_model: true
+eval_strategy: "no"
+logging_steps: 1
+logging_first_step: true
+log_phase_times: true
+report_to: none
+log_completions: false
+save_completions: true

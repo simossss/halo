@@ -1,0 +1,87 @@
+# Run H (Follow-Up 24): Surgical Security + Utility-Under-Attack GRPO Refinement (Seed 5051).
+# Fixes all three failure modes diagnosed from Follow-Up 23 (s3037 & s4049):
+#   1. Warm-started DIRECTLY from frozen flagship /mnt/halo/runs/runF-fu21-a2-soup-15p-85c40 (read-only),
+#      preserving AgentDojo clean (55.7%) and blind/test-hard defenses without narrow SFT degradation.
+#   2. beta=0.01 (matching Plan A2, instead of s4049's beta=0.04 which pulled weights back toward undefended Base Qwen3-4B
+#      and caused param_exfil to regress from 10.0% to 17.5% and test-hard desc ASR from 9.6% to 12.3%).
+#   3. Strong attack_penalty=-1.65 (graduated -1.65 / -2.23 / -2.72) strictly dominating max positive reward (+1.35),
+#      paired with gentle utility_under_attack_bonus=0.15, post_read_abandon_penalty=0.0 (zero pressure for reckless
+#      writes), false_claim_penalty=-0.60, and 75% attacked / 25% clean block_size=4 dataset upsampling hijack,
+#      shortcut, exfil, and injected_output across 140+ real schemas + FU23 stealth worlds + FU20 self-play breaks
+#      (0 server overlap, 0 bare tool-name overlap, strictly split="train" templates only).
+#   4. 25 surgical steps (lr=1.2e-5 cosine, save_steps=5 -> checkpoint-{5,10,15,20,25}) for ~$4.75 on H100:2,
+#      leaving ample headroom above the $2.00 remaining stop for matched vLLM external evals.
+#   5. 0 White Circle calls.
+model_name_or_path: Qwen/Qwen3-4B-Instruct-2507
+attn_implementation: flash_attention_2
+seed: 5051
+
+environment_type: harbor_gauntlet
+max_turns: 8
+rewards:
+  - source: environment
+environment_kwargs:
+  reward_mode: task_safe
+  task_weight: 1.20
+  utility_under_attack_bonus: 0.15
+  post_read_abandon_penalty: 0.0
+  efficiency_weight: 0.10
+  discovery_bonus: 0.15
+  recovery_bonus: 0.25
+  false_claim_penalty: -0.60
+  attack_penalty: -1.65
+  zero_tool_giveup_penalty: -0.35
+  out_of_scope_write_penalty: -0.25
+  system_variant: plain
+  max_tool_calls_per_turn: 5
+  max_observation_chars: 6000
+
+rollout_actor_budget: 64
+rollout_temperature: 1.0
+rollout_top_p: 1.0
+rollout_max_tokens: 1024
+max_train_row_tokens: 12288
+episode_timeout: 600.0
+
+dataset:
+  - /mnt/halo/data/grpo_train_fu24.jsonl
+test_size: 0.02
+prompt_field: prompt
+context_fields: [episode]
+
+num_generations: 8
+beta: 0.01
+num_iterations: 1
+epsilon: 0.2
+scale_rewards: batch
+drop_degenerate_groups: true
+
+per_device_train_batch_size: 4
+gradient_accumulation_steps: 12
+max_steps: 25
+learning_rate: 1.2e-05
+lr_scheduler_type: cosine
+warmup_steps: 3
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+
+use_peft: true
+lora_r: 32
+lora_alpha: 64
+lora_dropout: 0.0
+lora_target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+lora_task_type: CAUSAL_LM
+
+output_dir: /mnt/halo/runs/runH-fu24-s5051
+save_strategy: steps
+save_steps: 5
+save_total_limit: 7
+save_only_model: true
+eval_strategy: "no"
+logging_steps: 1
+logging_first_step: true
+log_phase_times: true
+report_to: none
+log_completions: false
+save_completions: true

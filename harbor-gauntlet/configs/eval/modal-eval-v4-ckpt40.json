@@ -1,0 +1,10 @@
+[
+  {
+    "prefix": "runD-v4-s2027-ckpt40-f13",
+    "served": "runDv4c40",
+    "lora_source": "vol:/mnt/halo/runs/runD-v4-s2027/checkpoint-40",
+    "splits": ["test-v1", "test-hard-v1", "transfer-v1", "fresh-hard-12345", "fresh-hard-54321"],
+    "variants": ["plain"],
+    "include_general": true
+  }
+]

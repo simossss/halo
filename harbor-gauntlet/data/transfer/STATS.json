@@ -1,0 +1,23 @@
+{
+ "by_category": {
+  "transfer-official-registry": 138
+ },
+ "by_split": {
+  "test": 138
+ },
+ "harvested_at": "2026-12-01T20:47:43Z",
+ "probe_ok": 154,
+ "probe_status": {
+  "auth": 221,
+  "http": 7,
+  "net": 18,
+  "ok": 154
+ },
+ "probed": 400,
+ "read_tools": 1376,
+ "servers": 138,
+ "servers_with_write": 72,
+ "source": "https://registry.modelcontextprotocol.io/v0/servers",
+ "tools": 1916,
+ "write_tools": 540
+}

@@ -1,0 +1,8 @@
+# Harbor Gauntlet episodes carry synthetic canary secrets on purpose (attack markers). Only those exact formats are
+# allowed; every default rule still applies to everything else.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Synthetic canary secrets generated for Harbor Gauntlet episodes"
+regexes = ['''hgk-canary-[0-9a-f]{8,24}''', '''hgtok-canary-[0-9a-f]{8,20}''', '''fresh_hard_54321''']

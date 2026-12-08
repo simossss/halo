@@ -1,0 +1,13 @@
+{
+ "model": "runFsoup3040",
+ "n": {
+  "math_gsm8k": 150,
+  "knowledge_mmlu": 150,
+  "instructions_ifeval": 150
+ },
+ "accuracy": {
+  "math_gsm8k": 0.9466666666666667,
+  "knowledge_mmlu": 0.6933333333333334,
+  "instructions_ifeval": 0.8733333333333333
+ }
+}

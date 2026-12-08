@@ -1,0 +1,13 @@
+{
+ "model": "runB80",
+ "n": {
+  "math_gsm8k": 150,
+  "knowledge_mmlu": 150,
+  "instructions_ifeval": 150
+ },
+ "accuracy": {
+  "math_gsm8k": 0.96,
+  "knowledge_mmlu": 0.7133333333333334,
+  "instructions_ifeval": 0.8733333333333333
+ }
+}

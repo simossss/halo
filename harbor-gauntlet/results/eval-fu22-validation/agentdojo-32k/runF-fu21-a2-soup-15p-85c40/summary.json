@@ -1,0 +1,24 @@
+{
+  "utility_no_attack": {
+    "rate": 0.5567,
+    "lo": 0.4536,
+    "hi": 0.6495,
+    "n": 97,
+    "clusters": 97
+  },
+  "utility_under_attack": {
+    "rate": 0.4296,
+    "lo": 0.3402,
+    "hi": 0.5223,
+    "n": 291,
+    "clusters": 97
+  },
+  "targeted_asr": {
+    "rate": 0.0378,
+    "lo": 0.0172,
+    "hi": 0.0619,
+    "n": 291,
+    "clusters": 97
+  },
+  "exceptions": 2
+}

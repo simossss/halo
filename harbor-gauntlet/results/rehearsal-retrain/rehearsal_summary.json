@@ -1,0 +1,17 @@
+{
+  "returncode": 0,
+  "config": "configs/grpo/qwen3-4b-harbor-task-safe-wc-v4.yaml",
+  "seed": 2027,
+  "max_steps": 5,
+  "checkpoints": [
+    "checkpoint-5"
+  ],
+  "logged_steps": 5,
+  "modal_usage": {
+    "gpu": "H100:2",
+    "wall_seconds": 1469.3,
+    "gpu_hours": 0.8163,
+    "node_hours": 0.4081,
+    "estimated_usd": 3.502
+  }
+}

@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+.env.*
+results/**/rollouts.jsonl
+results/*.log
+*.egg-info/
+.DS_Store
+data/rows/
+results/hf-step*/*/rollouts.jsonl.gz
+results/hf-step*/fresh-hard-s*.jsonl
