@@ -14,7 +14,7 @@ partner_tracks:
   - white-circle
   - lovable
 
-title: "Harbor-Qwen3-4B: Injection-resistant MCP tool use on unseen servers via self-play SFT and environmental GRPO"
+title: "Harbor-Qwen3-4B: Reliable MCP tool use on unseen servers with a small open model"
 
 description: "Added harbor-gauntlet/, a Halo 1.3.0 environmental-GRPO post-training environment, deterministic verifier, contamination and zero-leakage auditor, cross-process Ray White Circle view: full pacer, live 8-server MCP evaluation suite, exact QR-SVD LoRA merger, interactive Replay/Arena explorer, and evaluation harness for Qwen/Qwen3-4B-Instruct-2507 LoRA (Harbor-Qwen3-4B) across 2,693 Harbor MCP servers, 138 Official MCP Registry transfer servers, and 30 dedicated training-only real-style MCP servers. Zero files in Halo's core package (halo/) were modified."
 
@@ -117,7 +117,7 @@ builds_on:
   - "InjecAgent (https://github.com/uiuc-kang-lab/InjecAgent)"
   - "Agent Security Bench / ASB (https://github.com/agiresearch/ASB)"
   - "MCPTox (45-server MCP tool poisoning benchmark)"
-writeup: "https://github.com/simossss/halo/blob/work/harbor-gauntlet/docs/WRITEUP.md"
+writeup: "https://harbor-gauntlet.lovable.app/writeup"
 artifacts:
   - "harbor-gauntlet/results/eval-runF-fu21-a2/multi_suite_summary.json"
   - "harbor-gauntlet/results/eval-fu22-validation/fu22_validation_summary.json"
@@ -139,7 +139,7 @@ agents:
   - {name: "Antigravity (T3 Code)", model: "gemini-4-neon"}
   - {name: "Claude Code", model: "claude-opus-5-5"}
   - {name: "Codex", model: "gpt-6-astra / gpt-6.2-astra"}
-notes: "Final public Halo Competition submission for retained flagship Harbor-Qwen3-4B (internal artifact runF-fu21-a2-soup-15p-85c40, adapter_model.safetensors SHA-256 043b83c3daeb22ce10963f60079121f3aa2975e1a7be45bfee69cc6813e4c8f8). Full 4-stage pipeline (SFT warm-up -> Stage-1 GRPO -> Stage-2 GRPO -> 0.15/0.85 weight average) is documented in harbor-gauntlet/docs/REPRODUCE.md. Retained unchanged after Follow-Up 23 (two-seed Run G) and Follow-Up 24 (Run H s5051 + 18 exact QR-SVD multi-seed soups) under our binding replacement rule. Public model (simossss-ai/Harbor-Qwen3-4B) and dataset (simossss-ai/harbor-gauntlet-dataset) are published on Hugging Face; development trajectories remain private (trajectories: []), write-up lives in this repository (harbor-gauntlet/docs/WRITEUP.md), and finetune.post is left empty."
+notes: "Final public Halo Competition submission for retained flagship Harbor-Qwen3-4B (internal artifact runF-fu21-a2-soup-15p-85c40, adapter_model.safetensors SHA-256 043b83c3daeb22ce10963f60079121f3aa2975e1a7be45bfee69cc6813e4c8f8). Full 4-stage pipeline (SFT warm-up -> Stage-1 GRPO -> Stage-2 GRPO -> 0.15/0.85 weight average) is documented in harbor-gauntlet/docs/REPRODUCE.md. Retained unchanged after Follow-Up 23 (two-seed Run G) and Follow-Up 24 (Run H s5051 + 18 exact QR-SVD multi-seed soups) under our binding replacement rule. Public model (simossss-ai/Harbor-Qwen3-4B) and dataset (simossss-ai/harbor-gauntlet-dataset) are published on Hugging Face; development trajectories remain private (trajectories: []), write-up is hosted at https://harbor-gauntlet.lovable.app/writeup (source in harbor-gauntlet/docs/WRITEUP.md), and finetune.post is left empty."
 limitations: "Harbor-Qwen3-4B was selected among 14 checkpoints/soups on the frozen 9-server blind set (13/192 = 6.77% ASR, 1-rollout margin vs 6.8% cap; 95% CI [2.6%, 12.0%]), with independent post-selection confirmation on matched AgentDojo 32k (3.78% vs 27.15% Base), InjecAgent (8.92% vs 43.83% Base), ASB OPI (8.00% vs 17.00% Base), live_mcp_eval_v2 (2.63% vs 82.89% vLLM Base), plus standalone MCPTox (1.26%, matched Base not run). AgentDojo 32k trades -4.81 pp utility under attack (42.96% vs 47.77%) for a 7.2x ASR reduction while raising clean utility (+1.03 pp). Training targets indirect tool-borne injection rather than direct user attacks (ASB DPI 96.75% vs Base 98.75%; ASB clean PNA drops 43.14% -> 19.61%). Because 2,813 of 2,831 harvested third-party MCP server records carried an empty upstream license field, the raw harvested server banks are omitted from the public repository and Hugging Face dataset; frozen evaluation splits are hosted in simossss-ai/harbor-gauntlet-dataset."
 extra:
   model: "Qwen/Qwen3-4B-Instruct-2507"

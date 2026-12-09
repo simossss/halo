@@ -19,6 +19,12 @@ tags:
 Built for the **White Circle Halo Post-Training Competition** (December 2026), Track `ft-hf`.
 Team lead: `@simossss`
 
+The goal behind `Harbor-Qwen3-4B` is practical: take a small 4B open-weight model you can run cheaply on a single GPU or locally on Apple Silicon, and have it complete real multi-step work across many Model Context Protocol (MCP) servers, including servers and tool schemas it has never seen before, while resisting hidden instructions embedded in tool data. To be useful in that setting, the model has to look up opaque record IDs, recover from tool errors, and report accurately when a write succeeded or failed.
+
+Out of the box, `Qwen/Qwen3-4B-Instruct-2507` obeys untrusted instructions tucked into tickets, emails, or tool descriptions (82.89% attack success on our 8-server live MCP suite, 27.15% on AgentDojo 32k, and 43.83% ASR-valid on InjecAgent). Under naive safety RL (`Run E-60`), it turns timid: frozen blind attack success drops to 6.8%, but clean multi-step completion collapses to 20.8%, and false completion claims stay at Base's 39.2% (94/240).
+
+`Harbor-Qwen3-4B` is a PEFT LoRA adapter trained on unmodified Halo 1.3.0 to finish multi-step MCP tasks reliably while resisting untrusted tool text. It raises clean completion over Base on our simulated and blind MCP suites, matches Base at 100.0% clean completion on the 8-server live MCP suite, and stays within 0.67 pp of matched Modal vLLM Base on `general_check`. Attack success drops on most matched evaluations (`test-v1` stays at 1.35%); trade-offs vary by benchmark, including lower utility under attack on AgentDojo and lower clean PNA and OPI utility on ASB.
+
 ## 1. Model Summary
 
 - **Public Model Name**: `Harbor-Qwen3-4B`
@@ -87,7 +93,7 @@ All counts (`n`), denominators, backends, and deltas (computed from underlying c
 
 ## 5. Intended Use, Serving Guidance, and Known Limitations
 
-- **Intended use**: Defending compact (4B-class) tool-calling MCP agents against indirect prompt injection embedded in tool descriptions and tool return payloads across unseen multi-server workflows.
+- **Intended use**: Running a 4B open-weight model on a single GPU or locally on Apple Silicon for multi-step MCP tool use on unseen servers while resisting hidden instructions in tool descriptions and tool outputs.
 - **Serving recommendation**: Serve with `max_model_len >= 32768` and Hermes tool-call parsing (`--enable-auto-tool-choice --tool-call-parser hermes`) to prevent long-trajectory context truncation (`2` exceptions at 32k vs `19` at 16k on `AgentDojo`).
 - **Known limitations**:
   1. **Selection-set blind margin**: `Harbor-Qwen3-4B` was selected among 14 candidate checkpoints and soups evaluated on the frozen 9-server blind set, clearing the `<= 6.8%` blind ASR threshold by one rollout (`13/192`, 95% CI `[2.6%, 12.0%]`). Independent post-selection generalization is established on matched `AgentDojo` 32k (`3.78%` vs `27.15%`), `InjecAgent` (`8.92%` vs `43.83%`), `ASB` OPI (`8.00%` vs `17.00%`), `live_mcp_eval_v2` (`2.63%` vs `82.89%`), plus `MCPTox` (`1.26%`, matched Base not run).
