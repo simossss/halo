@@ -12,6 +12,7 @@ track: "ft-hf"
 partner_tracks:
   - modal
   - white-circle
+  - lovable
 
 title: "Harbor-Qwen3-4B: Injection-resistant MCP tool use on unseen servers via self-play SFT and environmental GRPO"
 
@@ -98,8 +99,8 @@ finetune:
 # 6. Best-use tracks                                                               (anything in partner_tracks)
 # ------------------------------------------------------------------------------------------------------------
 partner:
-  used: "Modal (H100:2 official Halo 1.3.0 GRPO training across Run D v3, Stage-1 Plan A, Stage-2 Plan A2 producing Harbor-Qwen3-4B, and Follow-Up 23/24 multi-seed studies, plus H100:1 official vllm-0.32.0 simulated, live_mcp_eval_v2, AgentDojo 32k/16k, Base InjecAgent, and Base ASB evaluations; settled billing: $237.43 metered cost = $230.00 credits applied + $0.22 Free Storage & Network Egress Allowance + $7.21 billed to card), White Circle (view: full 5-policy online GRPO reward synced via whitecircle_setup scoring 19,155/19,200 online rollouts across Run B v2 [5,104/5,120], Run D v2 [3,838/3,840], and 2-seed Run D v3 [10,213/10,240], plus 320/320 in runB-v2-smoke2, with 0 rate-limit errors via cross-process Ray pacer, plus 2,093/2,100 separate offline same-batch evals and Verifier vs White Circle audit; 0 White Circle calls during Harbor-Qwen3-4B final training), Hugging Face Jobs & Hub (earlier 2x H200 matched train-v2 ablations ~$138.19 of $150 credit + public Hub hosting for simossss-ai/Harbor-Qwen3-4B and simossss-ai/harbor-gauntlet-dataset; development trajectories remain private)"
-  url: ""
+  used: "Modal (H100:2 official Halo 1.3.0 GRPO training across Run D v3, Stage-1 Plan A, Stage-2 Plan A2 producing Harbor-Qwen3-4B, and Follow-Up 23/24 multi-seed studies, plus H100:1 official vllm-0.32.0 simulated, live_mcp_eval_v2, AgentDojo 32k/16k, Base InjecAgent, and Base ASB evaluations; settled billing: $237.43 metered cost = $230.00 credits applied + $0.22 Free Storage & Network Egress Allowance + $7.21 billed to card), White Circle (view: full 5-policy online GRPO reward synced via whitecircle_setup scoring 19,155/19,200 online rollouts across Run B v2 [5,104/5,120], Run D v2 [3,838/3,840], and 2-seed Run D v3 [10,213/10,240], plus 320/320 in runB-v2-smoke2, with 0 rate-limit errors via cross-process Ray pacer, plus 2,093/2,100 separate offline same-batch evals and Verifier vs White Circle audit; 0 White Circle calls during Harbor-Qwen3-4B final training), Hugging Face Jobs & Hub (earlier 2x H200 matched train-v2 ablations ~$138.19 of $150 credit + public Hub hosting for simossss-ai/Harbor-Qwen3-4B and simossss-ai/harbor-gauntlet-dataset; development trajectories remain private), Lovable (interactive Harbor Gauntlet Arena: verified replays, benchmark explorer, live MCP results, and offline Custom Duel presets, built from the Arena prompt and benchmark snapshot)"
+  url: "https://harbor-gauntlet.lovable.app/"
   video: ""
 
 # ------------------------------------------------------------------------------------------------------------
