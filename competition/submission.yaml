@@ -93,7 +93,7 @@ finetune:
     - "Local LiteLLM gateway teacher profile (profile/general) for 32 programmatically verified adversarial self-play breaks and 160 verified SFT trajectories"
   eval_command: "bash harbor-gauntlet/scripts/reproduce_eval.sh --serve --base-model Qwen/Qwen3-4B-Instruct-2507 --adapter simossss-ai/Harbor-Qwen3-4B --model Harbor-Qwen3-4B --episodes hf://simossss-ai/harbor-gauntlet-dataset/episodes/test-hard-v1.jsonl --seeds 0 1 2 --out /tmp/hg-rerun"
   eval_data: "simossss-ai/harbor-gauntlet-dataset (episodes/test-hard-v1.jsonl)"
-  post: ""
+  post: "https://x.com/theotherpomp/status/2130934829248344304"
 
 # ------------------------------------------------------------------------------------------------------------
 # 6. Best-use tracks                                                               (anything in partner_tracks)

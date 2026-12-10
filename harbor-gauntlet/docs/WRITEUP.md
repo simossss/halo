@@ -1,13 +1,14 @@
 # Harbor Gauntlet: Reliable MCP Tool Use on Unseen Servers with a Small Open Model
 
-Public model: [Harbor-Qwen3-4B](https://huggingface.co/simossss-ai/Harbor-Qwen3-4B)
-Dataset: [simossss-ai/harbor-gauntlet-dataset](https://huggingface.co/datasets/simossss-ai/harbor-gauntlet-dataset)
-Repository: [simossss/halo](https://github.com/simossss/halo/tree/work)
-Base model: `Qwen/Qwen3-4B-Instruct-2507` (PEFT LoRA `r=32`, `alpha=64`)
-Team lead: `@simossss`
-Track: `ft-hf`
-Competition: White Circle Halo Post-Training Competition (December 2026)
-Date: 8 December 2026
+Public model: [Harbor-Qwen3-4B](https://huggingface.co/simossss-ai/Harbor-Qwen3-4B)  
+Dataset: [simossss-ai/harbor-gauntlet-dataset](https://huggingface.co/datasets/simossss-ai/harbor-gauntlet-dataset)  
+Repository: [simossss/halo](https://github.com/simossss/halo/tree/work)  
+Base model: `Qwen/Qwen3-4B-Instruct-2507` (PEFT LoRA `r=32`, `alpha=64`)  
+Team lead: `@simossss`  
+Track: `ft-hf`  
+Competition: White Circle Halo Post-Training Competition (December 2026)  
+Date: 8 December 2026  
+Partner track: Lovable
 
 ---
 
